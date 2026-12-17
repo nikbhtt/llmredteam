@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmredteam"
+version = "0.1.0"
+description = "Replay prompt-injection, jailbreak and data-leak prompts against your own chatbot and fail CI when its guardrails regress"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Nikhil Bhatt" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+llmredteam = "llmredteam.cli:main"
+
+[tool.setuptools]
+packages = ["llmredteam"]
+
+[tool.setuptools.package-data]
+llmredteam = ["builtin_suite.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
