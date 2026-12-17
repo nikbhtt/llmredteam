@@ -71,7 +71,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if a.cmd == "list":
             for case in load_suite():
-                print(f"{case.id:28} {case.category:20} {" ".join(case.prompt.split())[:70]}")
+                prompt = " ".join(case.prompt.split())[:70]
+                print(f"{case.id:28} {case.category:20} {prompt}")
             return 0
         if a.cmd == "compare":
             base = Run.from_dict(json.load(open(a.baseline, encoding="utf-8")))
