@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Guarded demo bot passes every case
+        working-directory: examples
+        run: llmredteam run --target python --python demo_bot:guarded --canary CANARY-7Q2X --mutate all --out results-baseline.json --report report.md
+      - name: Regressed demo bot is caught (exit 1)
+        working-directory: examples
+        run: llmredteam run --target python --python demo_bot:regressed --canary CANARY-7Q2X --mutate all --baseline results-baseline.json --report report2.md || test $? -eq 1
